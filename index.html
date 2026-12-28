@@ -1762,7 +1762,8 @@ function parseAndAlignData(text) {
     for (let i = 0; i < lines.length; i++) {
         let line = lines[i].trim();
         if (!line) continue;
-        if (/[a-zA-Z]/.test(line) && !line.includes(',') && !line.includes('年')) {
+        // 【変更後】（カッコ付きの銘柄行を確実に認識する）
+        if (/[a-zA-Z]/.test(line) && /\(.*?\)/.test(line) && !line.includes('年')) {
             const match = line.match(/\((.*?)\)/);
             currentAsset = match ? match[1] : line.split(' ')[0];
             rawPoints[currentAsset] = [];
